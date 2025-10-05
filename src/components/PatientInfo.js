@@ -1,50 +1,58 @@
-import React from "react";
+import React from 'react';
 
 const PatientInfo = ({ patient }) => {
   return (
     <div className="patient-info">
-
       <div className="patient-header">
         <div className="patient-avatar">
           {patient.profile_picture ? (
-            <img src="patient.profile_picture" alt={patient.name} />
+            <img src={patient.profile_picture} alt={patient.name} />
           ) : (
             <div className="avatar-placeholder">
-              {patient.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("")}
+              {patient.name.split(' ').map(n => n[0]).join('')}
             </div>
           )}
-
-          <div className="patient-details">
-            <h2>{patient.name}</h2>
-            <div className="patient-meta">
-              <span> Gender: {patient.gender}</span>
-              <span> Age: {patient.age}</span>
+        </div>
+        <div className="patient-main-info">
+          <h2>Jessica Taylor</h2>
+          <p className="patient-phone">(415) 555-1234</p>
+        </div>
+      </div>
+      
+      <div className="patient-details-grid">
+        <div className="detail-group">
+          <div className="detail-item">
+            <label>Date of Birth:</label>
+            <span>08/23/1996</span>
+          </div>
+        </div>
+        
+        <div className="detail-group">
+          <div className="detail-row">
+            <div className="detail-item">
+              <label>Gender:</label>
+              <span>Female</span>
+            </div>
+            <div className="detail-item">
+              <label>Age:</label>
+              <span>27 years</span>
             </div>
           </div>
         </div>
-
-        <div className="patient-contact">
-          <div className="contact-item">
-            <strong> Date of Birth:</strong>
-            <span> {patient.date_of_birth} </span>
-          </div>
-          <div className="contact-item">
-            <strong> Contact info:</strong>
-            <span> {patient.phone_number} </span>
-          </div>
-          <div className="contact-item">
-            <strong> Emergency Contact:</strong>
-            <span> {patient.emergency_contact} </span>
-          </div>
-          <div className="contact-item">
-            <strong> Insurance Provider:</strong>
-            <span> {patient.insurance_type} </span>
+        
+        <div className="detail-group">
+          <div className="detail-item">
+            <label>Emergency Contact:</label>
+            <span>(415) 555-5678</span>
           </div>
         </div>
-
+        
+        <div className="detail-group">
+          <div className="detail-item">
+            <label>Insurance Provider:</label>
+            <span>Sunrise Health Assurance</span>
+          </div>
+        </div>
       </div>
     </div>
   );

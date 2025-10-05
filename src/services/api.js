@@ -4,7 +4,7 @@ const API_BASE_URL = 'https://fedskillstest.coalitiontechnologies.workers.dev';
 
 const getAuthHeader = ()=> {
     const username = 'coalition';
-    const password = 'skils-test';
+    const password = 'skills-test';
     const token = btoa(`${username}:${password}`)
     // btoa-> common way of sending credentials in HTTP basic authentication 
     return {Authorization: `Basic ${token}`};
